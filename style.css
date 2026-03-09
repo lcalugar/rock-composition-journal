@@ -1,0 +1,284 @@
+:root {
+  --bg: #111315;
+  --bg-soft: #181b1f;
+  --panel: #1e2329;
+  --text: #f2f2ee;
+  --muted: #b8bbb5;
+  --accent: #c9a66b;
+  --line: #2c3239;
+  --max: 1120px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  background: radial-gradient(circle at top right, #1b1f26 0%, var(--bg) 45%);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover,
+a:focus {
+  text-decoration: underline;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+  border-radius: 10px;
+}
+
+.container {
+  width: min(100% - 2rem, var(--max));
+  margin: 0 auto;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(17, 19, 21, 0.93);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(6px);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 0;
+}
+
+.logo {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text);
+}
+
+.nav-toggle {
+  display: none;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.35rem 0.7rem;
+}
+
+.site-nav ul {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.site-nav a {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.site-nav a.active,
+.site-nav a:hover {
+  color: var(--text);
+}
+
+.hero {
+  padding: 5rem 0 3rem;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  font-size: 0.8rem;
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+  margin-top: 0;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.6rem);
+}
+
+h2 {
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  margin-bottom: 0.8rem;
+}
+
+.lead {
+  font-size: 1.1rem;
+  color: #d5d8d1;
+}
+
+.section {
+  padding: 2.2rem 0;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.card {
+  background: linear-gradient(165deg, #1c2127, #181c21);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1.25rem;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: #3b434d;
+}
+
+.card h3 {
+  margin-bottom: 0.5rem;
+}
+
+.article {
+  padding: 3rem 0;
+}
+
+.article-header {
+  margin-bottom: 1.5rem;
+}
+
+.article-image {
+  margin: 1rem 0 2rem;
+}
+
+.article-content {
+  max-width: 860px;
+}
+
+.article-content p {
+  margin: 0 0 1rem;
+  color: #e0e2de;
+}
+
+.article-content h2,
+.article-content h3 {
+  margin-top: 2rem;
+}
+
+.breadcrumb {
+  margin: 1rem 0 1.5rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.breadcrumb a {
+  color: var(--muted);
+}
+
+.highlight {
+  border-left: 4px solid var(--accent);
+  background: #191d22;
+  padding: 1rem 1.1rem;
+  border-radius: 8px;
+}
+
+.contact-form {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.8rem;
+  max-width: 640px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 0.7rem;
+  border: 1px solid #3d444e;
+  border-radius: 6px;
+  background: #15191d;
+  color: var(--text);
+}
+
+.contact-form button {
+  width: max-content;
+  padding: 0.65rem 1rem;
+  border: 1px solid #4d5763;
+  background: #20262d;
+  color: var(--text);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.site-footer {
+  margin-top: 2.4rem;
+  border-top: 1px solid var(--line);
+  background: #0e1012;
+}
+
+.footer-inner {
+  padding: 2rem 0;
+  color: var(--muted);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem 1rem;
+  margin: 0.75rem 0 1rem;
+}
+
+.footer-links a {
+  color: #d8d9d3;
+}
+
+@media (max-width: 900px) {
+  .hero-grid,
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-toggle {
+    display: inline-block;
+  }
+
+  .site-nav {
+    display: none;
+    width: 100%;
+  }
+
+  .site-nav.open {
+    display: block;
+  }
+
+  .site-nav ul {
+    margin-top: 0.8rem;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .header-inner {
+    flex-wrap: wrap;
+  }
+}
